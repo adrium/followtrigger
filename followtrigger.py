@@ -5,8 +5,8 @@ def main(config: dict):
 	p = subprocess.PIPE
 	follow = subprocess.Popen(config['follow'], stdout = p)
 
-	while True:
-		line = follow.stdout.readline().decode().strip()
+	for raw_line in follow.stdout:
+		line = raw_line.decode(errors = 'replace').strip()
 
 		for name, regex in config['watches'].items():
 			if regex['search'].search(line):
