@@ -3,7 +3,7 @@ import subprocess
 
 def main(config: dict):
 	p = subprocess.PIPE
-	follow = subprocess.Popen(config['follow'], stdout = p, stderr = p)
+	follow = subprocess.Popen(config['follow'], stdout = p)
 
 	while True:
 		line = follow.stdout.readline().decode().strip()
