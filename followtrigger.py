@@ -34,8 +34,9 @@ if __name__ == '__main__':
 	with open(sys.argv[1]) as f:
 		config = json.load(f)
 
-	for t in config['watches'].values():
-		for k, v in t.items():
-			t[k] = re.compile(v)
+	defaults = config.get('defaults', {})
+
+	for name, watch in config['watches'].items():
+		config['watches'][name] = { k: re.compile(v) for k, v in {**defaults, **watch}.items() }
 
 	main(config)

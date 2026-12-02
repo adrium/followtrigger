@@ -1,8 +1,9 @@
 {
 	"follow": ["tail", "-F", "/var/log/nginx/access.log" ],
 	"trigger": "ipset add dynban {subject}",
+	"defaults": { "subject": "^([0-9.]+)" },
 	"watches": {
-		"http-attacker-binary": { "search": "x...x...x...x", "subject": "^([0-9.]+)" },
-		"http-attacker-cgibin": { "search": "GET /cgi-bin", "subject": "^([0-9.]+)" }
+		"http-attacker-binary": { "search": "x...x...x...x" },
+		"http-attacker-cgibin": { "search": "GET /cgi-bin" }
 	}
 }
