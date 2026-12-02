@@ -8,11 +8,20 @@ def main(config: dict):
 	for raw_line in follow.stdout:
 		line = raw_line.decode(errors = 'replace').strip()
 
-		for name, regex in config['watches'].items():
-			if regex['search'].search(line):
-				print(f'Matched {name} for {line}')
-				subject = regex['subject'].search(line).group(1)
-				trigger = config['trigger'].format(subject = subject, name = name)
+		for name, watch in config['watches'].items():
+			context = { 'name': name }
+			matched = True
+
+			for key, regex in watch.items():
+				m = regex.search(line)
+				if not m:
+					matched = False
+					break
+				if m.lastindex:
+					context[key] = m.group(m.lastindex)
+
+			if matched:
+				trigger = config['trigger'].format(**context)
 				print(f'Execute {trigger}')
 				subprocess.run(['sh', '-c', trigger])
 				break
